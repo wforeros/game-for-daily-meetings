@@ -106,6 +106,7 @@
   </g>
   <!-- cuerpo -->
   <path d="M70 24 C 98 24, 112 58, 116 92 C 120 128, 100 152, 70 152 C 40 152, 20 128, 24 92 C 28 58, 42 24, 70 24 Z" fill="url(#${id})"/>
+  ${window.XMAS ? window.XMAS_SCARF : ""}
   ${acc.body || ""}
   <!-- cachetes -->
   <ellipse cx="48" cy="74" rx="6" ry="3.5" fill="#ff7b7b" opacity=".35"/>
