@@ -348,6 +348,10 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,138
 .chick-slot.away .chick { cursor: default; }
 .chick-slot.away .tag { background: #2f3b4c; color: #fff; border-color: #1f2733; }
 
+/* Disfraces navideños: alas del color del disfraz */
+.costume-penguin .wing-left ellipse, .costume-penguin .wing-right ellipse { fill: #1f2a3a; }
+.costume-reindeer .wing-left ellipse, .costume-reindeer .wing-right ellipse { fill: #8a5630; }
+
 /* Oso polar */
 .bear.walking .leg-a { animation: walk-a .42s ease-in-out infinite alternate; }
 .bear.walking .leg-b { animation: walk-b .42s ease-in-out infinite alternate; }

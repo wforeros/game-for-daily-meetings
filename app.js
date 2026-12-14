@@ -73,12 +73,82 @@
         </g>`,
     },
   };
-  const VARIANTS = Object.keys(ACCESSORIES); // 7 variantes
+
+  // Disfraces navideños (solo con el tema del Polo Norte). __ID__ se cambia por el id del dibujo.
+  const BODY_PATH = "M70 24 C 98 24, 112 58, 116 92 C 120 128, 100 152, 70 152 C 40 152, 20 128, 24 92 C 28 58, 42 24, 70 24 Z";
+  const hood = (color, belly) => `
+    <clipPath id="__ID__c"><path d="${BODY_PATH}"/></clipPath>
+    <g clip-path="url(#__ID__c)">
+      <rect x="0" y="0" width="140" height="175" fill="${color}"/>
+      <ellipse cx="70" cy="118" rx="27" ry="32" fill="${belly}"/>
+    </g>
+    <ellipse cx="70" cy="66" rx="31" ry="21" fill="url(#__ID__)"/>`;
+  const COSTUMES = {
+    santa: {
+      noScarf: true,
+      body: `
+        <clipPath id="__ID__c"><path d="${BODY_PATH}"/></clipPath>
+        <g clip-path="url(#__ID__c)">
+          <rect x="0" y="100" width="140" height="80" fill="#d62f3a"/>
+          <rect x="0" y="96" width="140" height="8" rx="4" fill="#fff"/>
+          <rect x="0" y="118" width="140" height="9" fill="#2b2b2b"/>
+          <rect x="61" y="115.5" width="18" height="14" rx="2" fill="none" stroke="#f2c94c" stroke-width="3"/>
+          <path d="M70 104 L70 152" stroke="#fff" stroke-width="5"/>
+        </g>`,
+      face: `
+        <path d="M46 72 Q44 94 58 98 Q62 104 70 102 Q78 104 82 98 Q96 94 94 72 Q86 80 70 80 Q54 80 46 72 Z" fill="#fff" stroke="#e3e8ee" stroke-width="1.5"/>
+        <path d="M60 76 Q65 72 70 75 Q75 72 80 76 Q75 78 70 77 Q65 78 60 76 Z" fill="#fff" stroke="#e3e8ee" stroke-width="1"/>`,
+      top: `
+        <path d="M34 48 Q36 12 72 10 Q102 10 116 34 Q124 48 122 62 L112 60 Q110 44 100 40 Q104 48 104 48 Z" fill="#d62f3a" stroke="#a3262b" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="120" cy="64" r="7.5" fill="#fff" stroke="#e3e8ee" stroke-width="1.5"/>
+        <path d="M30 50 Q30 40 40 40 L100 40 Q110 40 110 50 Q110 58 100 58 L40 58 Q30 58 30 50 Z" fill="#fff" stroke="#e3e8ee" stroke-width="1.5"/>`,
+    },
+    pinguino: {
+      noScarf: true,
+      svgClass: "costume-penguin",
+      body: hood("#1f2a3a", "#f5f7fb"),
+      top: `
+        <circle cx="58" cy="36" r="5" fill="#fff"/><circle cx="82" cy="36" r="5" fill="#fff"/>
+        <circle cx="59" cy="37" r="2.6" fill="#111"/><circle cx="83" cy="37" r="2.6" fill="#111"/>
+        <path d="M65 40 L75 40 L70 46 Z" fill="#f39c2b" stroke="#c97a14" stroke-width="1" stroke-linejoin="round"/>`,
+      feet: `
+        <ellipse cx="57" cy="158" rx="9" ry="4" fill="#f39c2b"/>
+        <ellipse cx="83" cy="158" rx="9" ry="4" fill="#f39c2b"/>`,
+      hideFeet: true,
+    },
+    reno: {
+      svgClass: "costume-reindeer",
+      body: hood("#a0683a", "#ead2ad") + `
+        <path d="M40 90 Q70 102 100 90 L100 97 Q70 109 40 97 Z" fill="#d62f3a"/>
+        <circle cx="70" cy="104" r="6" fill="#f2c94c" stroke="#c99a1a" stroke-width="1.5"/>
+        <path d="M66 105 L74 105" stroke="#8a6a12" stroke-width="1.5"/>`,
+      top: `
+        <g stroke="#7a4a24" stroke-width="5" stroke-linecap="round" fill="none">
+          <path d="M54 30 Q46 14 38 4"/><path d="M48 20 Q38 18 32 22"/><path d="M42 10 Q44 2 50 0"/>
+          <path d="M86 30 Q94 14 102 4"/><path d="M92 20 Q102 18 108 22"/><path d="M98 10 Q96 2 90 0"/>
+        </g>
+        <ellipse cx="34" cy="44" rx="11" ry="5.5" fill="#a0683a" transform="rotate(-25 34 44)"/>
+        <ellipse cx="34" cy="44" rx="6" ry="2.5" fill="#e8a7b4" transform="rotate(-25 34 44)"/>
+        <ellipse cx="106" cy="44" rx="11" ry="5.5" fill="#a0683a" transform="rotate(25 106 44)"/>
+        <ellipse cx="106" cy="44" rx="6" ry="2.5" fill="#e8a7b4" transform="rotate(25 106 44)"/>`,
+      noScarf: true,
+    },
+  };
+  Object.assign(ACCESSORIES, COSTUMES);
+  const BASE_VARIANTS = Object.keys(ACCESSORIES).filter((k) => !COSTUMES[k]);
+
+  // Reparte accesorios: en Navidad los 3 disfraces salen primero en cada tanda
+  function variantPool() {
+    if (!window.XMAS) return shuffle(BASE_VARIANTS);
+    return [...shuffle(BASE_VARIANTS).slice(0, 4), ...shuffle(Object.keys(COSTUMES))];
+  }
 
   let gradId = 0;
   function chickSVG(variant) {
-    const acc = ACCESSORIES[variant] || {};
     const id = `g${gradId++}`;
+    const raw = ACCESSORIES[variant] || {};
+    const acc = {};
+    for (const [k, v] of Object.entries(raw)) acc[k] = typeof v === "string" ? v.replaceAll("__ID__", id) : v;
     const eyes = acc.hideEyes ? "" : `
       <ellipse cx="57" cy="63" rx="4.5" ry="5.5" fill="#1b120c"/>
       <ellipse cx="83" cy="63" rx="4.5" ry="5.5" fill="#1b120c"/>
@@ -88,7 +158,7 @@
       <path d="M52 160 L58 156 L64 160 M76 160 L82 156 L88 160" stroke="#d9772b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 
     return `
-<svg viewBox="0 0 140 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<svg viewBox="0 0 140 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="${acc.svgClass || ""}">
   <defs>
     <radialGradient id="${id}" cx="38%" cy="32%" r="75%">
       <stop offset="0%" stop-color="#ffd98a"/>
@@ -106,7 +176,7 @@
   </g>
   <!-- cuerpo -->
   <path d="M70 24 C 98 24, 112 58, 116 92 C 120 128, 100 152, 70 152 C 40 152, 20 128, 24 92 C 28 58, 42 24, 70 24 Z" fill="url(#${id})"/>
-  ${window.XMAS ? window.XMAS_SCARF : ""}
+  ${window.XMAS && !acc.noScarf ? window.XMAS_SCARF : ""}
   ${acc.body || ""}
   <!-- cachetes -->
   <ellipse cx="48" cy="74" rx="6" ry="3.5" fill="#ff7b7b" opacity=".35"/>
@@ -187,7 +257,7 @@
   let chatTimer = null;
 
   // ---------- Configuración ----------
-  $("#setupChick").innerHTML = chickSVG("guante");
+  $("#setupChick").innerHTML = chickSVG(window.XMAS ? "santa" : "guante");
 
   function updateCount() {
     const list = parseNames(els.names.value);
@@ -274,10 +344,10 @@
     const order = shuffle(names);
     // Variantes: se reparten al azar y se repiten si hay más de 7 participantes
     let pool = [];
-    const variants = order.map(() => {
-      if (!pool.length) pool = shuffle(VARIANTS);
+    const variants = shuffle(order.map(() => {
+      if (!pool.length) pool = variantPool();
       return pool.pop();
-    });
+    }));
 
     stopFinale();
     missionRound++;
@@ -317,7 +387,7 @@
 
     // Los ausentes aparecen al final de la fila con su nombre… y se van a una misión
     const awaySlots = awayNames.map((name) => {
-      if (!pool.length) pool = shuffle(VARIANTS);
+      if (!pool.length) pool = variantPool();
       const slot = document.createElement("div");
       slot.className = "chick-slot away";
       const chick = document.createElement("button");
