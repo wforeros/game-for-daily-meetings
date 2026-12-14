@@ -113,7 +113,7 @@
   <ellipse cx="92" cy="74" rx="6" ry="3.5" fill="#ff7b7b" opacity=".35"/>
   <!-- ojos y cejas -->
   ${eyes}
-  <path d="M49 52 L63 56 M91 52 L77 56" stroke="#3b2414" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 52 Q56 46.5 62 50.5 M90 52 Q84 46.5 78 50.5" stroke="#3b2414" stroke-width="3" stroke-linecap="round" fill="none"/>
   ${acc.face || ""}
   <!-- pico -->
   <path class="beak-low" d="M66 73 L74 73 L70 79 Z" fill="#c95f22" stroke="#b5521a" stroke-width="1" stroke-linejoin="round"/>

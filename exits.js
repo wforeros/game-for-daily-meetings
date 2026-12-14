@@ -125,7 +125,7 @@ window.ChickExits = (() => {
     <ellipse cx="96" cy="70" rx="21" ry="25" fill="#f6ae4a"/>
     <ellipse cx="100" cy="64" rx="2.6" ry="3.2" fill="#1b120c"/>
     <ellipse cx="110" cy="64" rx="2.6" ry="3.2" fill="#1b120c"/>
-    <path d="M96 58 L103 60 M114 58 L107 60" stroke="#3b2414" stroke-width="2" stroke-linecap="round"/>
+    <path d="M96 58 Q99.5 54.5 103 57 M114 58 Q110.5 54.5 107 57" stroke="#3b2414" stroke-width="2" stroke-linecap="round" fill="none"/>
     <path d="M114 69 L122 71 L114 74 Z" fill="#e0702a"/>
     <path d="M82 80 Q98 92 114 80 L108 90 Q98 96 88 90 Z" fill="#3a7bd5"/>
     <ellipse cx="98" cy="47" rx="28" ry="5" fill="#d9b26f" stroke="#3b2414" stroke-width="1.5"/>
@@ -136,7 +136,7 @@ window.ChickExits = (() => {
     <ellipse cx="136" cy="70" rx="21" ry="25" fill="#f6ae4a"/>
     <ellipse cx="140" cy="64" rx="2.6" ry="3.2" fill="#1b120c"/>
     <ellipse cx="150" cy="64" rx="2.6" ry="3.2" fill="#1b120c"/>
-    <path d="M136 58 L143 60 M154 58 L147 60" stroke="#3b2414" stroke-width="2" stroke-linecap="round"/>
+    <path d="M136 58 Q139.5 54.5 143 57 M154 58 Q150.5 54.5 147 57" stroke="#3b2414" stroke-width="2" stroke-linecap="round" fill="none"/>
     <path d="M154 69 L162 71 L154 74 Z" fill="#e0702a"/>
     <path d="M122 80 Q138 92 154 80 L148 90 Q138 96 128 90 Z" fill="#f2c94c"/>
     <ellipse cx="138" cy="47" rx="28" ry="5" fill="#f2efe6" stroke="#3b2414" stroke-width="1.5"/>
