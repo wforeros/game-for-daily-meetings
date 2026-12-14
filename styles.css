@@ -80,6 +80,7 @@ body {
   text-align: center;
   position: relative;
 }
+#setup .card { width: min(540px, 100%); }
 .card-chick { width: 96px; margin: -78px auto 0; }
 .card-chick svg { width: 100%; display: block; }
 
@@ -123,6 +124,20 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,138
 }
 .role-toggle button[aria-checked="true"] { background: var(--accent); color: #fff; }
 .role-toggle button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.role-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.away-toggle {
+  font: inherit; font-size: .85rem; font-weight: 700;
+  border: 2px solid #e5d3b8; background: #fff; color: var(--ink-soft);
+  padding: 2px 10px; border-radius: 999px; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.away-toggle[aria-pressed="true"] { background: #2f3b4c; border-color: #2f3b4c; color: #fff; }
+.away-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.role-list li.is-away { background: #f3f1ee; }
+.role-list li.is-away .role-name { color: var(--ink-soft); }
+.role-list li.is-away .role-toggle { opacity: .5; }
+.away-line { margin: -8px 0 12px; font-weight: 700; color: var(--ink-soft); }
 
 .setup-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -313,6 +328,26 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,138
 .lasso { position: absolute; left: 0; width: 100%; bottom: 30%; z-index: 3; }
 .lasso svg { width: 100%; display: block; overflow: visible; }
 
+/* Misión secreta (ausentes) */
+.spy-glasses { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.spy-glasses svg { width: 100%; display: block; overflow: visible; }
+.spy-glasses .glint { transform-box: fill-box; transform-origin: center; }
+.spy-glasses.shine .glint { animation: glint .6s ease-out 2; }
+@keyframes glint { 50% { transform: translateX(30px) scaleX(1.4); opacity: 1; } 100% { transform: translateX(40px); opacity: 0; } }
+.rotor { transform-box: fill-box; transform-origin: center; animation: rotor .09s linear infinite alternate; }
+@keyframes rotor { to { transform: scaleX(.12); } }
+.tail-rotor { transform-box: fill-box; transform-origin: center; animation: spin .06s linear infinite alternate; }
+.heli.hover > svg { animation: hover 1s ease-in-out infinite alternate; }
+@keyframes hover { to { transform: translateY(-6px); } }
+.rope {
+  position: absolute; left: calc(50% - 1.5px); width: 3px;
+  background: repeating-linear-gradient(180deg, #8a6a3a 0 6px, #a9874f 6px 12px);
+  transform-origin: 50% 0; border-radius: 2px;
+}
+.chick.grab .wing-left { transform: rotate(150deg); }
+.chick-slot.away .chick { cursor: default; }
+.chick-slot.away .tag { background: #2f3b4c; color: #fff; border-color: #1f2733; }
+
 .anvil-shadow { height: 14px; border-radius: 50%; background: rgba(40, 20, 5, .35); }
 
 .jetpack { position: absolute; left: -10%; width: 120%; bottom: 10%; z-index: -1; }
@@ -454,6 +489,18 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,138
   .row { padding-bottom: 8vh; }
   .done { padding-bottom: 8vh; }
   .role-toggle button { font-size: .75rem; padding: 3px 7px; }
+  .role-list li { flex-wrap: wrap; padding: 6px 6px 6px 12px; row-gap: 4px; }
+  .role-name { flex: 1 1 100%; }
+  .role-controls { flex: 1 1 100%; }
+  .role-toggle { flex: 1; }
+  .role-toggle button { flex: 1; font-size: .8rem; white-space: nowrap; }
+  .away-text { display: none; }
+  .away-toggle { padding: 2px 10px; font-size: 1rem; }
+}
+@media (max-width: 360px) {
+  .role-toggle, .role-toggle button { min-width: 0; }
+  .role-toggle button { font-size: .72rem; padding: 3px 4px; }
+  .away-toggle { padding: 2px 6px; font-size: .75rem; }
   .finale { gap: 40px 4px; }
   .talk { font-size: .8rem; padding: 3px 9px; }
   #restart { font-size: .95rem; padding: 8px 14px; }

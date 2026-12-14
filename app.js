@@ -154,9 +154,13 @@
     start: $("#start"), row: $("#row"), hint: $("#hint"), remaining: $("#remaining"),
     spoken: $("#spoken"), next: $("#next"), restart: $("#restart"),
     done: $("#done"), again: $("#again"), edit: $("#edit"), finale: $("#finale"),
-    roles: $("#roles"), roleList: $("#roleList"),
+    roles: $("#roles"), roleList: $("#roleList"), awayLine: $("#awayLine"),
   };
   let names = [];
+  // Ausentes de hoy: no se guarda, para que nadie quede fuera por olvido otro día
+  const away = new Set();
+  let awayNames = [];
+  let missionRound = 0;
   let roles = {};        // { nombre: "dev" | "design" }
   try { roles = JSON.parse(localStorage.getItem(ROLES_KEY)) || {}; } catch { roles = {}; }
   const roleOf = (name) => (roles[name] === "design" ? "design" : "dev");
@@ -187,8 +191,9 @@
   function updateCount() {
     const list = parseNames(els.names.value);
     const n = list.length;
-    els.count.textContent = `${n} participante${n === 1 ? "" : "s"}`;
-    els.start.disabled = n === 0;
+    const a = list.filter((x) => away.has(x)).length;
+    els.count.textContent = `${n} participante${n === 1 ? "" : "s"}` + (a ? ` · ${a} ausente${a === 1 ? "" : "s"}` : "");
+    els.start.disabled = n - a === 0;
     renderRoles(list);
   }
 
@@ -220,7 +225,27 @@
         });
         group.append(b);
       });
-      li.append(label, group);
+      const absent = document.createElement("button");
+      absent.type = "button";
+      absent.className = "away-toggle";
+      absent.innerHTML = '🕶️<span class="away-text"> Ausente</span>';
+      absent.title = "Ausente hoy";
+      absent.setAttribute("aria-label", `${name} está ausente hoy`);
+      const paint = () => {
+        absent.setAttribute("aria-pressed", String(away.has(name)));
+        li.classList.toggle("is-away", away.has(name));
+      };
+      absent.addEventListener("click", () => {
+        if (away.has(name)) away.delete(name); else away.add(name);
+        paint();
+        updateCount();
+      });
+      paint();
+
+      const controls = document.createElement("div");
+      controls.className = "role-controls";
+      controls.append(group, absent);
+      li.append(label, controls);
       els.roleList.append(li);
     });
   }
@@ -233,7 +258,9 @@
   els.start.addEventListener("click", () => startRound());
 
   function startRound() {
-    names = parseNames(els.names.value);
+    const all = parseNames(els.names.value);
+    names = all.filter((n) => !away.has(n));
+    awayNames = [...new Set(all.filter((n) => away.has(n)))];
     if (!names.length) return;
     els.setup.classList.add("hidden");
     els.board.classList.remove("hidden");
@@ -252,6 +279,7 @@
     });
 
     stopFinale();
+    missionRound++;
     spokenOrder = [];
     els.row.innerHTML = "";
     els.spoken.innerHTML = "";
@@ -286,6 +314,47 @@
       els.row.append(slot);
     });
 
+    // Los ausentes aparecen al final de la fila con su nombre… y se van a una misión
+    const awaySlots = awayNames.map((name) => {
+      if (!pool.length) pool = shuffle(VARIANTS);
+      const slot = document.createElement("div");
+      slot.className = "chick-slot away";
+      const chick = document.createElement("button");
+      chick.className = "chick";
+      chick.type = "button";
+      chick.disabled = true;
+      chick.setAttribute("aria-label", `${name} está ausente hoy`);
+      const tag = document.createElement("div");
+      tag.className = "tag";
+      tag.textContent = name;
+      tag.title = name;
+      const body = document.createElement("div");
+      body.className = "chick-body";
+      body.innerHTML = chickSVG(pool.pop());
+      chick.append(tag, body);
+      slot.append(chick);
+      els.row.append(slot);
+      return slot;
+    });
+
+    updateStatus();
+    if (awaySlots.length) runMission(awaySlots);
+  }
+
+  async function runMission(slots) {
+    const round = ++missionRound;
+    els.row.querySelectorAll(".chick").forEach((b) => (b.disabled = true));
+    els.hint.textContent = slots.length === 1
+      ? "🕶️ Antes de empezar: alguien tiene una misión secreta…"
+      : "🕶️ Antes de empezar: algunos tienen una misión secreta…";
+    await sleep(700);
+    await Exits.mission(slots);
+    if (round !== missionRound) return; // se reinició la ronda mientras tanto
+    slots.forEach((s) => s.classList.add("gone"));
+    await sleep(500);
+    slots.forEach((s) => s.remove());
+    if (round !== missionRound) return;
+    els.row.querySelectorAll(".chick").forEach((b) => (b.disabled = false));
     updateStatus();
   }
 
@@ -409,6 +478,10 @@
       els.finale.append(slot);
     });
 
+    els.awayLine.textContent = awayNames.length
+      ? `🕶️ En misión secreta: ${listJoin(awayNames)}`
+      : "";
+    els.awayLine.classList.toggle("hidden", !awayNames.length);
     els.done.classList.remove("hidden");
     els.board.classList.add("finished");
     els.again.focus({ preventScroll: true });
@@ -427,6 +500,9 @@
     setTimeout(say, 600 + chicks.length * 120);
     chatTimer = setInterval(say, 650);
   }
+
+  const listJoin = (list) =>
+    list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} y ${list[list.length - 1]}`;
 
   function stopFinale() {
     els.board.classList.remove("finished");

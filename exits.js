@@ -159,6 +159,31 @@ window.ChickExits = (() => {
   <path d="M90 12 Q110 0 120 -40" stroke="#c8a165" stroke-width="3" fill="none" stroke-linecap="round"/>
 </svg>`;
 
+  const HELICOPTER = `
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <rect x="96" y="22" width="8" height="12" rx="2" fill="#1f2733"/>
+  <ellipse class="rotor" cx="100" cy="21" rx="88" ry="4" fill="#3a4556" opacity=".9"/>
+  <path d="M14 50 L62 54 L62 66 L14 60 Z" fill="#2f3b4c"/>
+  <path d="M8 34 L20 34 L24 58 L12 58 Z" fill="#2f3b4c"/>
+  <ellipse class="tail-rotor" cx="14" cy="44" rx="3" ry="13" fill="#3a4556" opacity=".85"/>
+  <ellipse cx="104" cy="62" rx="50" ry="28" fill="#2f3b4c" stroke="#1f2733" stroke-width="2.5"/>
+  <path d="M122 40 Q150 42 154 62 L124 62 Z" fill="#9fdcff" stroke="#1f2733" stroke-width="2"/>
+  <path d="M60 66 L150 66" stroke="#f2c94c" stroke-width="3"/>
+  <circle cx="86" cy="55" r="5" fill="#9fdcff" stroke="#1f2733" stroke-width="1.5"/>
+  <path d="M78 90 L74 100 M132 90 L136 100" stroke="#1f2733" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 100 L150 100" stroke="#1f2733" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+
+  // Gafas negras de agente secreto (mismo viewBox que el pollito)
+  const SPY_GLASSES = `
+<svg viewBox="0 0 140 175" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 55 L100 55 L98 60 Q96 71 85 71 Q74 71 72 62 L68 62 Q66 71 55 71 Q44 71 42 60 Z" fill="#111" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M40 56 L30 53 M100 56 L110 53" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+  <path class="glint" d="M47 59 L53 59" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+  <path d="M106 62 Q114 70 108 82" stroke="#2b2b2b" stroke-width="1.5" fill="none"/>
+  <circle cx="106" cy="61" r="2.5" fill="#2b2b2b"/>
+</svg>`;
+
   // ---------- Ayudantes ----------
   // Pone un objeto en el slot del pollito. `anchor` es la fracción del ancho del
   // objeto que queda alineada con el centro del pollito (+ `shift` px).
@@ -605,6 +630,102 @@ window.ChickExits = (() => {
     return k;
   }
 
+  // ---------- Ausentes: se los lleva un helicóptero a una misión secreta ----------
+  const MISSIONS = [
+    "Tengo una misión 🕶️",
+    "Esto es información clasificada 🤫",
+    "Si preguntan, nunca estuve aquí",
+    "Misión aceptada 🫡",
+    "Me necesitan en otro lugar",
+    "Agente pollito, reportándose 🕶️",
+    "Les cuento cuando vuelva… o no",
+    "Hoy opero en modo incógnito",
+  ];
+
+  async function missionFor(slot, text, delay, index = 0) {
+    const chick = slot.querySelector(".chick");
+    const ctx = {
+      slot, chick,
+      body: chick.querySelector(".chick-body"),
+      tag: chick.querySelector(".tag"),
+      size: chick.offsetWidth,
+    };
+    const { size, body } = ctx;
+    const lift = index % 2 ? size * 0.6 : 0; // alterna alturas para que no choquen con el vecino
+    slot.classList.add("leaving");
+    await sleep(delay);
+
+    // 1. Se pone las gafas
+    const glasses = document.createElement("div");
+    glasses.className = "spy-glasses";
+    glasses.innerHTML = SPY_GLASSES;
+    body.append(glasses);
+    await run(glasses, [
+      { transform: `translateY(${-size * 0.5}px)`, opacity: 0 },
+      { transform: "translateY(0)", opacity: 1 },
+    ], { duration: 450, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    glasses.classList.add("shine");
+
+    // 2. Mensaje de misión
+    const b = bubble(ctx, text);
+    b.classList.add("farewell");
+    if (index % 2) b.style.bottom = "calc(100% + 62px)";
+    await run(chick, [{ transform: "translateY(0)" }, { transform: "translateY(-6px)" }, { transform: "translateY(0)" }],
+      { duration: 300, fill: "none" });
+    await sleep(2000);
+    run(b, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).then(() => b.remove());
+
+    // 3. Llega el helicóptero y se queda flotando encima
+    const width = size * 1.8;
+    const heli = addProp(ctx, HELICOPTER, {
+      width, shift: -size * 0.3, bottom: slot.offsetHeight + size * 0.35 + lift, cls: "heli", z: 4,
+    });
+    const off = offscreen(heli);
+    await run(heli, [
+      { transform: `translate(${off.left}px, ${off.up}px) rotate(12deg)` },
+      { transform: "translate(0, 0) rotate(0)" },
+    ], { duration: 1400, easing: "cubic-bezier(.2,.8,.3,1)" });
+    heli.classList.add("hover");
+
+    // 4. Baja la cuerda hasta el ala del pollito
+    const skid = width * 0.6 * (20 / 120);           // de la base del dibujo a los patines
+    const reach = body.offsetHeight * 0.72;          // altura del ala levantada
+    const rope = document.createElement("div");
+    rope.className = "rope";
+    rope.style.top = `${width * 0.6 - skid}px`;
+    rope.style.height = `${slot.offsetHeight + size * 0.35 + lift + skid - reach}px`;
+    heli.append(rope);
+    await run(rope, [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 600, easing: "ease-out" });
+
+    // 5. Se agarra y sube
+    chick.classList.add("grab");
+    await run(chick, [{ transform: "translateY(0)" }, { transform: `translateY(${-size * 0.12}px)` }],
+      { duration: 300, easing: "ease-out" });
+    board(chick, heli);
+    heli.classList.remove("hover");
+    chick.style.transformOrigin = "25% 30%";
+    chick.animate([{ transform: "rotate(-6deg)" }, { transform: "rotate(6deg)" }],
+      { duration: 500, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+    await sleep(250);
+    await run(heli, [
+      { transform: "translate(0, 0) rotate(0)" },
+      { transform: `translate(${size * 0.2}px, ${-size * 0.5}px) rotate(-4deg)`, offset: 0.3 },
+      { transform: `translate(${off.right}px, ${off.up - size * 2}px) rotate(-10deg)` },
+    ], { duration: 1800, easing: "ease-in" });
+    slot.style.visibility = "hidden";
+  }
+
+  // Recibe los slots de los ausentes y se los lleva a todos a la vez
+  async function mission(slots) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      await Promise.all(slots.map((s) => run(s, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 })));
+      return;
+    }
+    const texts = MISSIONS.slice().sort(() => Math.random() - 0.5);
+    await Promise.all(slots.map((slot, i) =>
+      missionFor(slot, texts[i % texts.length], i * 400, i).catch((err) => console.error(err))));
+  }
+
   async function play(slot, name, setHint, role = "dev", forced = null) {
     const chick = slot.querySelector(".chick");
     const ctx = {
@@ -633,5 +754,5 @@ window.ChickExits = (() => {
     slot.style.visibility = "hidden";
   }
 
-  return { play, reset: newRound, names: NAMES };
+  return { play, mission, reset: newRound, names: NAMES };
 })();
