@@ -348,6 +348,18 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,138
 .chick-slot.away .chick { cursor: default; }
 .chick-slot.away .tag { background: #2f3b4c; color: #fff; border-color: #1f2733; }
 
+/* Pingüinos */
+.penguins .peng { transform-box: fill-box; transform-origin: 50% 100%; }
+.penguins.waddling .peng { animation: waddle .28s ease-in-out infinite alternate; animation-delay: var(--d); }
+@keyframes waddle { from { transform: rotate(-7deg); } to { transform: rotate(7deg) translateY(-2px); } }
+.penguins.cheer .peng { animation: cheer .32s ease-out 2; animation-delay: calc(var(--d) * -1); }
+@keyframes cheer { 50% { transform: translateY(-14px); } }
+.penguins .flipper-l, .penguins .flipper-r { transform-box: fill-box; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.penguins .flipper-l { transform-origin: 70% 10%; }
+.penguins .flipper-r { transform-origin: 30% 10%; }
+.penguins.cheer .flipper-l, .penguins.carrying .flipper-l { transform: rotate(140deg); }
+.penguins.cheer .flipper-r, .penguins.carrying .flipper-r { transform: rotate(-140deg); }
+
 .anvil-shadow { height: 14px; border-radius: 50%; background: rgba(40, 20, 5, .35); }
 
 .jetpack { position: absolute; left: -10%; width: 120%; bottom: 10%; z-index: -1; }

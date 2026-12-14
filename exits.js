@@ -184,6 +184,91 @@ window.ChickExits = (() => {
   <circle cx="106" cy="61" r="2.5" fill="#2b2b2b"/>
 </svg>`;
 
+  // Grupo de pingüinos (tema navideño): reemplaza a los vaqueros en el Polo Norte
+  const PENGUINS = `
+<svg viewBox="0 0 240 110" xmlns="http://www.w3.org/2000/svg">
+  <g class="peng" style="--d:0s">
+    <g class="flipper-l"><ellipse cx="4" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(18 4 64)"/></g>
+    <g class="flipper-r"><ellipse cx="46" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(-18 46 64)"/></g>
+    <ellipse cx="16" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="34" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="25" cy="64" rx="24" ry="37" fill="#1f2a3a"/>
+    <ellipse cx="25" cy="72" rx="16" ry="27" fill="#f5f7fb"/>
+    <circle cx="18" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="32" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="19" cy="47" r="3" fill="#111"/>
+    <circle cx="33" cy="47" r="3" fill="#111"/>
+    <circle cx="20" cy="46" r="1" fill="#fff"/>
+    <circle cx="34" cy="46" r="1" fill="#fff"/>
+    <ellipse cx="12" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <ellipse cx="38" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <path d="M20 52 L30 52 L25 58 Z" fill="#f39c2b" stroke="#c97a14" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M6 36 Q25 8 44 36 Z" fill="#d62f3a"/>
+    <rect x="5" y="32" width="40" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+    <circle cx="25" cy="12" r="5.5" fill="#fff"/>
+  </g>
+  <g class="peng" style="--d:-0.15s">
+    <g class="flipper-l"><ellipse cx="54" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(18 54 64)"/></g>
+    <g class="flipper-r"><ellipse cx="96" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(-18 96 64)"/></g>
+    <ellipse cx="66" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="84" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="75" cy="64" rx="24" ry="37" fill="#1f2a3a"/>
+    <ellipse cx="75" cy="72" rx="16" ry="27" fill="#f5f7fb"/>
+    <circle cx="68" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="82" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="69" cy="47" r="3" fill="#111"/>
+    <circle cx="83" cy="47" r="3" fill="#111"/>
+    <circle cx="70" cy="46" r="1" fill="#fff"/>
+    <circle cx="84" cy="46" r="1" fill="#fff"/>
+    <ellipse cx="62" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <ellipse cx="88" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <path d="M70 52 L80 52 L75 58 Z" fill="#f39c2b" stroke="#c97a14" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M56 36 Q75 8 94 36 Z" fill="#2a9466"/>
+    <rect x="55" y="32" width="40" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+    <circle cx="75" cy="12" r="5.5" fill="#fff"/>
+  </g>
+  <g class="peng" style="--d:-0.3s">
+    <g class="flipper-l"><ellipse cx="144" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(18 144 64)"/></g>
+    <g class="flipper-r"><ellipse cx="186" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(-18 186 64)"/></g>
+    <ellipse cx="156" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="174" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="165" cy="64" rx="24" ry="37" fill="#1f2a3a"/>
+    <ellipse cx="165" cy="72" rx="16" ry="27" fill="#f5f7fb"/>
+    <circle cx="158" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="172" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="159" cy="47" r="3" fill="#111"/>
+    <circle cx="173" cy="47" r="3" fill="#111"/>
+    <circle cx="160" cy="46" r="1" fill="#fff"/>
+    <circle cx="174" cy="46" r="1" fill="#fff"/>
+    <ellipse cx="152" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <ellipse cx="178" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <path d="M160 52 L170 52 L165 58 Z" fill="#f39c2b" stroke="#c97a14" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M146 36 Q165 8 184 36 Z" fill="#5aa9ff"/>
+    <rect x="145" y="32" width="40" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+    <circle cx="165" cy="12" r="5.5" fill="#fff"/>
+  </g>
+  <g class="peng" style="--d:-0.08s">
+    <g class="flipper-l"><ellipse cx="194" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(18 194 64)"/></g>
+    <g class="flipper-r"><ellipse cx="236" cy="64" rx="7" ry="19" fill="#1f2a3a" transform="rotate(-18 236 64)"/></g>
+    <ellipse cx="206" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="224" cy="102" rx="8" ry="3.5" fill="#f39c2b"/>
+    <ellipse cx="215" cy="64" rx="24" ry="37" fill="#1f2a3a"/>
+    <ellipse cx="215" cy="72" rx="16" ry="27" fill="#f5f7fb"/>
+    <circle cx="208" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="222" cy="46" r="5.5" fill="#fff"/>
+    <circle cx="209" cy="47" r="3" fill="#111"/>
+    <circle cx="223" cy="47" r="3" fill="#111"/>
+    <circle cx="210" cy="46" r="1" fill="#fff"/>
+    <circle cx="224" cy="46" r="1" fill="#fff"/>
+    <ellipse cx="202" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <ellipse cx="228" cy="56" rx="4" ry="2.5" fill="#ff8fa3" opacity=".55"/>
+    <path d="M210 52 L220 52 L215 58 Z" fill="#f39c2b" stroke="#c97a14" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M196 36 Q215 8 234 36 Z" fill="#f2c94c"/>
+    <rect x="195" y="32" width="40" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+    <circle cx="215" cy="12" r="5.5" fill="#fff"/>
+  </g>
+</svg>`;
+
   // ---------- Ayudantes ----------
   // Pone un objeto en el slot del pollito. `anchor` es la fracción del ancho del
   // objeto que queda alineada con el centro del pollito (+ `shift` px).
@@ -451,6 +536,42 @@ window.ChickExits = (() => {
       },
     },
 
+    pinguinos: {
+      label: (n) => `¡Llegaron los pingüinos por ${n}! 🐧`,
+      async play(ctx) {
+        const { chick, size } = ctx;
+        const group = addProp(ctx, PENGUINS, { width: size * 2.6, bottom: -6, z: 1, cls: "penguins" });
+        const off = offscreen(group);
+        group.classList.add("waddling");
+        await run(group, [{ transform: `translateX(${off.left}px)` }, { transform: "translateX(0)" }],
+          { duration: 1900, easing: "cubic-bezier(.25,.7,.4,1)" });
+        group.classList.remove("waddling");
+
+        // Saltito de alegría y levantan las aletas
+        group.classList.add("cheer");
+        await sleep(650);
+        group.classList.remove("cheer");
+        group.classList.add("carrying");
+        await sleep(250);
+
+        // ¡Arriba el pollito!
+        const lift = -size * 0.8;
+        await run(chick, [
+          { transform: "translateY(0) rotate(0)" },
+          { transform: `translateY(${lift - size * 0.35}px) rotate(-10deg)`, offset: 0.55 },
+          { transform: `translateY(${lift}px) rotate(-6deg)` },
+        ], { duration: 650, easing: "ease-out" });
+        board(chick, group);
+        chick.style.transform = "rotate(-6deg)";
+        chick.animate([{ transform: "rotate(-6deg) translateY(0)" }, { transform: "rotate(4deg) translateY(-6px)" }],
+          { duration: 260, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+
+        await sleep(200);
+        group.classList.add("waddling");
+        await run(group, [{ transform: "translateX(0)" }, { transform: `translateX(${off.right + size}px)` }],
+          { duration: 2200, easing: "cubic-bezier(.5,0,.75,.6)" });
+      },
+    },
     vaqueros: {
       label: (n) => `¡Yiijaa! Unos vaqueros se llevan a ${n} 🤠`,
       async play(ctx) {
@@ -516,7 +637,8 @@ window.ChickExits = (() => {
     },
   };
 
-  const NAMES = Object.keys(EXITS);
+  // "pinguinos" no entra al sorteo: reemplaza a "vaqueros" cuando es Navidad
+  const NAMES = Object.keys(EXITS).filter((k) => k !== "pinguinos");
   let bag = [];
 
   function pick() {
@@ -742,7 +864,8 @@ window.ChickExits = (() => {
     }
 
     // ?salida=carro en la URL fuerza esa salida SOLO para el siguiente pollito
-    const key = forced || takeUrlExit() || pick();
+    let key = forced || takeUrlExit() || pick();
+    if (key === "vaqueros" && window.XMAS) key = "pinguinos";
     try {
       setHint(`${name} se despide 👋`);
       await sayGoodbye(ctx);

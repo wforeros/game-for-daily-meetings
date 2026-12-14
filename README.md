@@ -31,6 +31,7 @@ Abre `index.html` en el navegador. No necesita build ni servidor
 
 Del 1 de diciembre al 6 de enero el escenario cambia solo al Polo Norte:
 cielo nocturno con aurora boreal y estrellas, nieve cayendo, pinos, iglú,
-el poste de "Polo Norte" y una bufanda para cada pollito. El resto del año
+el poste de "Polo Norte" y una bufanda para cada pollito. En lugar de los
+vaqueros llega un grupo de pingüinos que se lleva al pollito cargado. El resto del año
 vuelve el escenario normal. Todo el tema está en `xmas.js` y al final de
 `styles.css`.
