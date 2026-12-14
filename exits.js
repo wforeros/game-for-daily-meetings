@@ -269,6 +269,34 @@ window.ChickExits = (() => {
   </g>
 </svg>`;
 
+  // Oso polar (tema navideño): el pollito se sube a su lomo
+  const POLAR_BEAR = `
+<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+  <g class="leg leg-b"><rect x="52" y="96" width="22" height="38" rx="10" fill="#dde6ef"/><ellipse cx="63" cy="133" rx="12" ry="5" fill="#c9d6e3"/></g>
+  <g class="leg leg-a"><rect x="138" y="96" width="22" height="38" rx="10" fill="#dde6ef"/><ellipse cx="149" cy="133" rx="12" ry="5" fill="#c9d6e3"/></g>
+  <circle cx="26" cy="70" r="9" fill="#eef3f8" stroke="#c9d6e3" stroke-width="2"/>
+  <ellipse cx="100" cy="78" rx="74" ry="40" fill="#f6f9fc" stroke="#c9d6e3" stroke-width="2.5"/>
+  <ellipse cx="96" cy="94" rx="52" ry="18" fill="#e7eef5"/>
+  <g class="bear-head">
+    <circle cx="168" cy="40" r="9" fill="#f6f9fc" stroke="#c9d6e3" stroke-width="2"/>
+    <circle cx="168" cy="40" r="4.5" fill="#f3c6cf"/>
+    <circle cx="190" cy="40" r="9" fill="#f6f9fc" stroke="#c9d6e3" stroke-width="2"/>
+    <circle cx="190" cy="40" r="4.5" fill="#f3c6cf"/>
+    <circle cx="180" cy="62" r="27" fill="#f6f9fc" stroke="#c9d6e3" stroke-width="2.5"/>
+    <ellipse cx="198" cy="70" rx="14" ry="11" fill="#ffffff" stroke="#c9d6e3" stroke-width="2"/>
+    <ellipse cx="208" cy="66" rx="5" ry="4" fill="#1b1f27"/>
+    <path d="M200 76 Q204 80 209 76" stroke="#1b1f27" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="183" cy="55" r="3.6" fill="#1b1f27"/>
+    <circle cx="184.2" cy="53.8" r="1.2" fill="#fff"/>
+    <ellipse cx="182" cy="68" rx="5" ry="3" fill="#ff9fb0" opacity=".5"/>
+  </g>
+  <path d="M150 72 Q162 86 172 84 L174 94 Q160 96 146 82 Z" fill="#2a9466" stroke="#1d6b48" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M156 84 L150 106 L160 107 L164 87 Z" fill="#2a9466" stroke="#1d6b48" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M154 78 L160 84 M162 84 L166 90" stroke="#fff" stroke-width="2.5"/>
+  <g class="leg leg-a"><rect x="40" y="98" width="24" height="38" rx="11" fill="#f6f9fc" stroke="#c9d6e3" stroke-width="2"/></g>
+  <g class="leg leg-b"><rect x="126" y="98" width="24" height="38" rx="11" fill="#f6f9fc" stroke="#c9d6e3" stroke-width="2"/></g>
+</svg>`;
+
   // ---------- Ayudantes ----------
   // Pone un objeto en el slot del pollito. `anchor` es la fracción del ancho del
   // objeto que queda alineada con el centro del pollito (+ `shift` px).
@@ -572,6 +600,40 @@ window.ChickExits = (() => {
           { duration: 2200, easing: "cubic-bezier(.5,0,.75,.6)" });
       },
     },
+    oso: {
+      label: (n) => `${n} se va en oso polar 🐻‍❄️`,
+      async play(ctx) {
+        const { chick, size } = ctx;
+        // El lomo (x≈96 de 220) queda alineado con el pollito
+        const bear = addProp(ctx, POLAR_BEAR, { width: size * 2.9, anchor: 96 / 220, bottom: -8, z: 1, cls: "bear" });
+        const off = offscreen(bear);
+        bear.classList.add("walking");
+        await run(bear, [{ transform: `translateX(${off.left}px)` }, { transform: "translateX(0)" }],
+          { duration: 2000, easing: "cubic-bezier(.25,.7,.4,1)" });
+        bear.classList.remove("walking");
+
+        // Se agacha para que el pollito se suba
+        bear.classList.add("crouch");
+        await sleep(450);
+        const seat = -size * 0.95;
+        await run(chick, [
+          { transform: "translate(0, 0) rotate(0)" },
+          { transform: `translate(0, ${seat - size * 0.45}px) rotate(-12deg)`, offset: 0.55 },
+          { transform: `translate(0, ${seat}px) rotate(0)` },
+        ], { duration: 650, easing: "ease-out" });
+        board(chick, bear);
+        bear.classList.remove("crouch");
+        await run(bear, [{ transform: "translateY(0)" }, { transform: "translateY(4px)" }, { transform: "translateY(0)" }],
+          { duration: 260, fill: "none" });
+        chick.animate([{ transform: "translateY(0) rotate(-2deg)" }, { transform: "translateY(-4px) rotate(2deg)" }],
+          { duration: 400, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+
+        await sleep(250);
+        bear.classList.add("walking");
+        await run(bear, [{ transform: "translateX(0)" }, { transform: `translateX(${off.right + size}px)` }],
+          { duration: 2300, easing: "cubic-bezier(.5,0,.75,.6)" });
+      },
+    },
     vaqueros: {
       label: (n) => `¡Yiijaa! Unos vaqueros se llevan a ${n} 🤠`,
       async play(ctx) {
@@ -637,8 +699,9 @@ window.ChickExits = (() => {
     },
   };
 
-  // "pinguinos" no entra al sorteo: reemplaza a "vaqueros" cuando es Navidad
-  const NAMES = Object.keys(EXITS).filter((k) => k !== "pinguinos");
+  // "pinguinos" no entra al sorteo: reemplaza a "vaqueros" cuando es Navidad.
+  // El oso polar solo entra al sorteo cuando es Navidad
+  const NAMES = Object.keys(EXITS).filter((k) => k !== "pinguinos" && (k !== "oso" || window.XMAS));
   let bag = [];
 
   function pick() {

@@ -348,6 +348,18 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,138
 .chick-slot.away .chick { cursor: default; }
 .chick-slot.away .tag { background: #2f3b4c; color: #fff; border-color: #1f2733; }
 
+/* Oso polar */
+.bear.walking .leg-a { animation: walk-a .42s ease-in-out infinite alternate; }
+.bear.walking .leg-b { animation: walk-b .42s ease-in-out infinite alternate; }
+@keyframes walk-a { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+@keyframes walk-b { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.bear > svg { transform-origin: 50% 100%; }
+.bear.walking > svg { animation: bear-bob .42s ease-in-out infinite alternate; }
+@keyframes bear-bob { to { transform: translateY(-4px); } }
+.bear .bear-head { transform-box: fill-box; transform-origin: 20% 80%; transition: transform .35s ease; }
+.bear.crouch .bear-head { transform: rotate(14deg) translateY(4px); }
+.bear.crouch > svg { transform: scaleY(.94); transition: transform .3s; }
+
 /* Pingüinos */
 .penguins .peng { transform-box: fill-box; transform-origin: 50% 100%; }
 .penguins.waddling .peng { animation: waddle .28s ease-in-out infinite alternate; animation-delay: var(--d); }

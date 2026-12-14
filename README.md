@@ -18,7 +18,7 @@ reloj y subiendo al bus 🚌, con un jetpack 🚀, con globos 🎈, volando 🐥
 por unos vaqueros a caballo 🤠.
 Para probar una salida concreta (solo aplica al siguiente pollito; luego
 vuelve a ser al azar): `index.html?salida=carro` (también `avion`,
-`yunque`, `bus`, `cohete`, `globos`, `volando`, `vaqueros`).
+`yunque`, `bus`, `cohete`, `globos`, `volando`, `vaqueros`, y en Navidad `oso`).
 
 Hay 7 variantes de pollito: guante, casco, cabello, zapatos, tatuaje, gafas y moño.
 
@@ -32,6 +32,7 @@ Abre `index.html` en el navegador. No necesita build ni servidor
 Del 1 de diciembre al 6 de enero el escenario cambia solo al Polo Norte:
 cielo nocturno con aurora boreal y estrellas, nieve cayendo, pinos, iglú,
 el poste de "Polo Norte" y una bufanda para cada pollito. En lugar de los
-vaqueros llega un grupo de pingüinos que se lleva al pollito cargado. El resto del año
+vaqueros llega un grupo de pingüinos que se lleva al pollito cargado, y hay
+una salida extra: un oso polar en el que el pollito se va montado. El resto del año
 vuelve el escenario normal. Todo el tema está en `xmas.js` y al final de
 `styles.css`.
